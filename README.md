@@ -10,9 +10,9 @@ This independent student site has three existing GitHub Pages routes: Home (Abou
 | `/middle/` | 1 | 1 | 1 | 4 | 7 | 27,123 |
 | `/large/` | 1 | 2 | 2 | 12 | 17 | 38,782 |
 
-The baseline is commit `fb4d1330c39dacc18beda139166acdd4c70be2b6`. All 27 baseline fingerprints match the archived CSI205TC resource manifest. The table sums raw resource bodies without HTTP headers or compression; it is not a promise that historical transferred-byte or load-time results repeat for the redesign. Keep visual-change measurements separate from the earlier report. The Middle PNGs are illustrations. The Large PNGs are compressed photographs; an ancillary PNG metadata field brings the raw first-load totals to the exact baseline without adding requests.
+The baseline is commit `fb4d1330c39dacc18beda139166acdd4c70be2b6`. All 27 baseline fingerprints match the archived CSI205TC resource manifest. The table sums raw resource bodies without HTTP headers or compression; it is not a promise that historical transferred-byte or load-time results repeat for the redesign. Keep visual-change measurements separate from the earlier report. The PNGs are original illustrative plates; their ancillary metadata reserves the exact baseline byte budget without making additional network requests.
 
-On Large, twelve local thumbnails load initially. Full-size supplied files load only when a visitor selects a card, and are excluded from the first-load profile, as is the linked photo credits page. The credits identify the sources and note where a photographer could not be independently identified. Middle retains its click-to-load official photo links.
+Official XJTLU photographs are loaded from XJTLU on explicit visitor interaction only, with a link to the original. No official photo is copied into the repository. This keeps the cold-load measurements same-origin. Neither optional photo views nor other link destinations are part of the first-load profile.
 
 To check all routes, resource budgets and release fingerprints:
 
