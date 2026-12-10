@@ -1,17 +1,1 @@
-"use strict";
-const themeButton = document.querySelector(".theme");
-const root = document.documentElement;
-function applyTheme(dark) {
-  root.dataset.theme = dark ? "dark" : "light";
-  themeButton.setAttribute("aria-pressed", String(dark));
-}
-let saved;
-try { saved = localStorage.getItem("portfolio-theme"); } catch (error) { console.debug(error.message); }
-applyTheme(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
-themeButton.hidden = false;
-themeButton.addEventListener("click", () => {
-  const dark = root.dataset.theme !== "dark";
-  applyTheme(dark);
-  try { localStorage.setItem("portfolio-theme", root.dataset.theme); }
-  catch (error) { console.debug(error.message); }
-});
+(()=>{const d=document.documentElement,b=document.querySelector(".theme"),k="csi205-theme";function set(v){d.dataset.theme=v;b.setAttribute("aria-pressed",v==="dark")}try{set(localStorage.getItem(k)||"light")}catch{}b.hidden=false;b.onclick=()=>{const v=d.dataset.theme==="dark"?"light":"dark";set(v);try{localStorage.setItem(k,v)}catch{}}})();

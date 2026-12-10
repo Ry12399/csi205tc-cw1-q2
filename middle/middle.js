@@ -1,24 +1,2 @@
-(function () {
-  "use strict";
-  var root = document.documentElement;
-  var stored = null;
-  try { stored = window.localStorage.getItem("csi205-theme"); } catch (error) { stored = null; }
-  if (stored === "dark") { root.setAttribute("data-theme", "dark"); }
-
-  document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
-    var dark = root.getAttribute("data-theme") === "dark";
-    button.setAttribute("aria-pressed", String(dark));
-    button.addEventListener("click", function () {
-      dark = !dark;
-      if (dark) { root.setAttribute("data-theme", "dark"); }
-      else { root.removeAttribute("data-theme"); }
-      button.setAttribute("aria-pressed", String(dark));
-      try { window.localStorage.setItem("csi205-theme", dark ? "dark" : "light"); }
-      catch (error) { /* storage may be blocked; the theme still applies */ }
-    });
-  });
-
-  document.querySelectorAll("[data-year]").forEach(function (node) {
-    node.textContent = String(new Date().getFullYear());
-  });
-}());
+(()=>{const d=document.documentElement,b=document.querySelector(".theme"),k="csi205-theme";function set(v){d.dataset.theme=v;b.setAttribute("aria-pressed",v==="dark")}try{set(localStorage.getItem(k)||"light")}catch{}b.hidden=false;b.onclick=()=>{const v=d.dataset.theme==="dark"?"light":"dark";set(v);try{localStorage.setItem(k,v)}catch{}}})();
+(()=>{if(typeof HTMLDialogElement==="undefined"||!HTMLDialogElement.prototype.showModal)return;const d=document.createElement("dialog");d.className="photo";d.setAttribute("aria-label","Official XJTLU photograph");d.innerHTML='<form method="dialog"><button>Close</button></form><a target="_blank" rel="noreferrer">Open original on XJTLU ↗</a><p aria-live="polite"></p><img referrerpolicy="no-referrer" alt="">';document.body.append(d);const a=d.querySelector("a"),p=d.querySelector("p"),i=d.querySelector("img");i.onload=()=>p.textContent="";i.onerror=()=>p.textContent="Photo unavailable here. Use the official source link above.";for(const el of document.querySelectorAll("[data-photo]"))el.addEventListener("click",e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();a.href=el.href;i.alt=el.dataset.alt||el.textContent.trim();p.textContent="Loading XJTLU photograph…";i.src=el.href;d.showModal()});d.addEventListener("click",e=>{if(e.target===d)d.close()});})();
